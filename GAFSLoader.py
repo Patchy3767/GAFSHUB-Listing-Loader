@@ -14,7 +14,7 @@ default_shipping_info = "Price includes shipping."
 default_disclaimer = "Payments via PayPal F&F or Zelle only. Dibs takes priority but 30 minutes with no response and it goes to the next person. No payment, no holding.\nThanks for looking!"
 default_category_order = ["Accessories", "Magazines", "Pistol", "Rifle", "Shotgun"]
 
-csv_headers = ["Category", "Brand", "Item", "Price", "Original Price" "Quantity", "Description"]
+csv_headers = ["Category", "Brand", "Item", "Price", "Original Price", "Quantity", "Description"]
 
 script_dir = Path(__file__).resolve().parent
 
@@ -268,17 +268,17 @@ class ProductListingGenerator:
             if os.path.exists(filepath):
                 res=messagebox.askquestion("Overwrite file?", f"A CSV file already exists at {filepath}. \n \n Do you wish to overwrite?")
                 if res == "yes":
-                    with open(filepath, mode='w', encoding='utf-8', newline='') as csvfile:
-                        writer = csv.DictWriter(csvfile, fieldnames=csv_headers)
-                        writer.writeheader()
-                    self.csv_filepath.delete(0, 'end')
-                    self.csv_filepath.insert(0, filepath)
+                    self.write_csv(filepath)
             else:
-                with open(filepath, mode='w', encoding='utf-8', newline='') as csvfile:
-                    writer = csv.DictWriter(csvfile, fieldnames=csv_headers)
-                    writer.writeheader()
-                self.csv_filepath.delete(0, 'end')
-                self.csv_filepath.insert(0, filepath)
+                self.write_csv(filepath)
+                
+    def write_csv(self, filepath):
+    #Writes the csv template to file
+        with open(filepath, mode='w', encoding='utf-8-sig', newline='') as csvfile:
+            writer = csv.DictWriter(csvfile, fieldnames=csv_headers)
+            writer.writeheader()
+        self.csv_filepath.delete(0, 'end')
+        self.csv_filepath.insert(0, filepath)	
         
     def open_csv(self):
     #Open file dialog to select CSV file
