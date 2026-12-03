@@ -170,8 +170,8 @@ class ProductListingGenerator:
                 self.append_categories(self.category_order)
             
             # Attempt to load CSV
-            if config.get('csv_filepath', '') != "":
-                self.load_products(config.get('csv_filepath', ''))
+            if not config.get('csv_filepath', '') == "" and Path(config.get('csv_filepath', '')).exists():
+                self.load_products(config.get('csv_filepath', '')) 
             else:
                 self.create_csv()
                          
@@ -257,10 +257,10 @@ class ProductListingGenerator:
     def create_csv(self):
     #Create blank CSV template
     #TODO Create custom dialog box with proper button texts
-        res=messagebox.askquestion("Create CSV Template?", "A CSV file could not be found. \n \n Would you like to: \n \n Locate an existing one (YES) \n or \n Create a template (NO)?")
-        if res == "yes":
+        res=messagebox.askquestion("Create CSV Template?", "A CSV file could not be found. \n \n Would you like to: \n \n Create a template (YES) \n or \n Locate an existing file (NO)?")
+        if res == "no":
             self.open_csv()
-        if res == "no":   
+        if res == "yes":   
             directory_path = filedialog.askdirectory(
                 title='Select CSV creation directory'
             )
